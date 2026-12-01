@@ -1,0 +1,38 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Task Manager{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'taskmanager/css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/api/tasks/" class="logo">Task Manager</a>
+
+        <nav>
+            <a href="/api/tasks/">Dashboard</a>
+            <a href="/api/accounts/login/">Login</a>
+            <a href="/api/accounts/register/">Register</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+
+    <script src="{% static 'taskmanager/js/auth.js' %}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

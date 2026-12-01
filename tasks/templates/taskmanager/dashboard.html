@@ -1,0 +1,224 @@
+{% extends 'taskmanager/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Task Manager{% endblock %}
+
+{% block content %}
+
+<main class="dashboard-container">
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div>
+            <span class="dashboard-eyebrow">WORKSPACE</span>
+            <h1>My Dashboard</h1>
+            <p>Manage your tasks and keep track of your progress.</p>
+        </div>
+
+        <button type="button" id="toggle-create-task-button" class="primary-button">
+            <span class="button-icon">＋</span>
+            Create Task
+        </button>
+    </header>
+
+    <!-- Main Workspace -->
+    <section class="dashboard-workspace">
+
+        <!-- Filters Sidebar -->
+        <aside class="filter-panel glass-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-kicker">ORGANIZE</span>
+                    <h2>Filters</h2>
+                </div>
+                <span class="filter-icon">☷</span>
+            </div>
+
+            <div class="filter-group">
+                <h3>Status</h3>
+
+                <label class="filter-option">
+                    <input type="checkbox" class="status-filter" value="todo">
+                    <span class="custom-checkbox"></span>
+                    <span>To do</span>
+                </label>
+
+                <label class="filter-option">
+                    <input type="checkbox" class="status-filter" value="in_progress">
+                    <span class="custom-checkbox"></span>
+                    <span>In progress</span>
+                </label>
+
+                <label class="filter-option">
+                    <input type="checkbox" class="status-filter" value="done">
+                    <span class="custom-checkbox"></span>
+                    <span>Completed</span>
+                </label>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <div class="filter-group">
+                <h3>Priority</h3>
+
+                <select id="priority-filter">
+                    <option value="">All priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <div class="filter-group">
+                <h3>Expiration</h3>
+
+                <select id="expiration-filter">
+                    <option value="">All tasks</option>
+                    <option value="true">Expired</option>
+                    <option value="false">Not expired</option>
+                </select>
+            </div>
+
+            <button type="button" id="clear-filters-button" class="clear-filters-button">
+                Clear all filters
+            </button>
+
+        </aside>
+
+        <!-- Tasks Content -->
+        <section class="tasks-content glass-panel">
+
+            <div class="task-list-header">
+                <div>
+                    <span class="section-kicker">YOUR WORK</span>
+                    <h2>My Tasks</h2>
+                    <p>Find, filter and manage your tasks.</p>
+                </div>
+
+                <button type="button" id="refresh-tasks-button" class="icon-button" title="Refresh tasks">
+                    ↻
+                </button>
+            </div>
+
+            <!-- Search and Ordering -->
+            <div class="task-toolbar">
+
+                <div class="search-wrapper">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="search"
+                        id="task-search-input"
+                        placeholder="Search tasks..."
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clear-search-button" title="Clear search">
+                        ×
+                    </button>
+                </div>
+
+                <div class="ordering-wrapper">
+                    <label for="ordering-filter">Sort by</label>
+                    <select id="ordering-filter">
+                        <option value="-created_at">Newest first</option>
+                        <option value="created_at">Oldest first</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="active-filters" class="active-filters"></div>
+
+            <div id="task-list-message" class="message"></div>
+
+            <div id="task-list" class="task-list">
+                <!-- Tasks will be rendered here -->
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- Create Task Section: Initially Hidden -->
+    <section id="create-task-section" class="create-task-card glass-panel hidden">
+
+        <div class="create-task-heading">
+            <div>
+                <span class="section-kicker">NEW ITEM</span>
+                <h2>Create a New Task</h2>
+                <p>Add a task to your workspace.</p>
+            </div>
+
+            <button
+                type="button"
+                id="cancel-create-task-button"
+                class="close-panel-button"
+                aria-label="Close create task form"
+            >
+                ×
+            </button>
+        </div>
+
+        <form id="create-task-form">
+
+            <div class="form-field">
+                <label for="task-title">Task title</label>
+                <input
+                    type="text"
+                    id="task-title"
+                    placeholder="What do you need to do?"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="task-description">Description</label>
+                <textarea
+                    id="task-description"
+                    placeholder="Add some details about this task..."
+                ></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-field">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="task-due-date">Due date</label>
+                    <input type="date" id="task-due-date">
+                </div>
+
+            </div>
+
+            <div id="create-task-message" class="message"></div>
+
+            <div class="form-actions">
+                <button type="button" id="cancel-create-task-button-bottom" class="secondary-button">
+                    Cancel
+                </button>
+
+                <button type="submit" id="create-task-button" class="primary-button">
+                    Create Task
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'taskmanager/js/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,3 +1,4 @@
+from django.shortcuts import render
 from django.db.models import Case, When, Value, Q, BooleanField
 from django.utils import timezone
 from django.db import transaction
@@ -160,3 +161,13 @@ class TaskCommentViewSet(viewsets.ModelViewSet):
         serializer.save(
             user=self.request.user
         )
+
+
+
+
+
+def dashboard_page(request):
+    return render(request, 'taskmanager/dashboard.html')
+
+def task_detail_page(request, pk):
+    return render(request, 'taskmanager/task_detail.html')
